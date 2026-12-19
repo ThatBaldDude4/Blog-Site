@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import Posts from "./Posts";
+import Posts from "./components/Posts";
 
 function App() {
     return (

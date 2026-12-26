@@ -1,4 +1,10 @@
+import { useNavigate } from "react-router";
+import UserContext from "../context/UserContext";
+import { useContext } from 'react';
+
 function Login() {
+    const nav = useNavigate();
+    const { updateToken } = useContext(UserContext);
 
     function handleSubmit(e) {
         e.preventDefault();
@@ -6,6 +12,7 @@ function Login() {
         const data = Object.fromEntries(formData);
         fetch("http://localhost:8000/login", {
             method: "POST",
+            credentials: "include",
             headers: {
                 "Content-Type": "application/json"
             },
@@ -19,7 +26,8 @@ function Login() {
             return data
         })
         .then(data => {
-            localStorage.setItem("token", data.accessToken);
+            updateToken(data.accessToken);
+            nav("/")
         })
         .catch(err => console.error(err.message));
         

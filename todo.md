@@ -1,0 +1,11 @@
+- Correctly handle errors in fetch requests
+- Add Logout route
+- Decide how to display errors to client
+- Add User Profile page
+- Add Not Found Page
+- Persistent authentication: Decide between localStorage, HTTP-only cookies, and an access/refresh token architecture.
+- XSS (Cross-Site Scripting): Understand how malicious JavaScript could access stored tokens or perform authenticated actions.
+- CSRF (Cross-Site Request Forgery): Understand how cookie-based authentication introduces different security considerations.
+- Token expiration: Determine appropriate token lifetimes and renewal behavior.
+- Authentication state: Ensure the frontend accurately reflects whether the user is still logged in.
+- Centralized error handling: Handle rejected tokens across authenticated API requests.
